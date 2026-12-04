@@ -328,7 +328,7 @@ function deleMistakes(prevKey){
     <section class="panel qcard" id="mx"></section><div id="mx-after"></div></div>`;
   wireBack(deleHub);
   const after = () => { $('#mx-after').innerHTML = `<div class="row"><span class="sp"></span><button class="btn primary" id="mx-next" type="button">${esc(T_.next)}</button></div>`; const n = $('#mx-next'); n.onclick = () => go(() => deleMistakes(key)); n.focus(); };
-  if (d.kind === 'g') gapItem($('#mx'), d.it, d.g.id, (ok, fb) => { fb.innerHTML = `<p class="feedback ${ok?'ok':'no'}">${esc(ok?T_.correct:T_.incorrect)}</p><div class="tipbox"><span class="eyebrow">${esc(T_.mnemo)}</span><p>${esc(loc(d.g.mnemo))}</p><p class="note">${esc(loc(d.g.rule))}</p></div>`; after(); });
+  if (d.kind === 'g') gapItem($('#mx'), d.it, d.g.id, (ok, fb) => { fb.innerHTML = gramFbHTML(ok, d.g.id, true); after(); });
   if (d.kind === 'r') readQ($('#mx'), d.R, d.k, {onAnswer: after});
   if (d.kind === 'a') audItem($('#mx'), d.it, {exam:false, feedback:true, onAnswer: after});
   if (d.kind === 'ag') audGroup($('#mx'), d.G, {exam:false, feedback:true, only:d.k, onAnswer: after});

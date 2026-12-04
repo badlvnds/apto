@@ -44,6 +44,9 @@ await step('five minutes: 5 CCSE questions, then 5 grammar gaps', async () => {
   if (k !== 5) throw new Error('quick CCSE answered ' + k); await page.waitForSelector('#l-more');
   await page.click('#home-btn'); await page.click('.jump [data-j="qg"]');
   for (let i = 0; i < 5; i++) await page.click(`#qg${i} .opt >> nth=0`);
+  // every miss explains itself: the topic's rule is shown under it
+  const bare = await page.$$eval('[id^="qg"] .fb', fbs => fbs.filter(f => f.querySelector('.feedback.no') && !f.querySelector('.tipbox p')).length);
+  if (bare) throw new Error(bare + ' grammar misses without an explanation');
   await page.waitForSelector('#qg-end:not([hidden])');
 });
 await step('continue where you left off: home card reopens the last topic, also after a reload', async () => {

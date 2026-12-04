@@ -64,7 +64,7 @@ function quickGram(){
     <section class="panel" id="qg-end" hidden><h2>${esc(T_.quickDoneT)}</h2><p class="lede" id="qg-score"></p>
       <div class="row"><button class="btn primary" id="qg-more" type="button">${esc(T_.quickMore)}</button><button class="btn" id="qg-home" type="button">${esc(T_.home)}</button></div></section></div>`;
   items.forEach(({it, g}, k) => gapItem($('#qg' + k), it, g.id, (r, fb) => { done++; if (r) ok++;
-    fb.innerHTML = `<p class="feedback ${r ? 'ok' : 'no'}">${esc(r ? T_.correct : T_.incorrect)} ${r ? '' : '<span lang="es">' + esc(it.o[it.a]) + '</span>'}</p>`;
+    fb.innerHTML = gramFbHTML(r, g.id);
     if (done === items.length){ $('#qg-score').textContent = T_.quickScore(ok, done); $('#qg-end').hidden = false; $('#qg-more').focus(); } }));
   $('#qg-more').onclick = () => go(quickGram);
   $('#qg-home').onclick = () => go(home);

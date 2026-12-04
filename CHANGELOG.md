@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 · December 2026
+
+- Grammar: every miss now shows the topic's rule of thumb and rule, in topic practice, the diagnostic and the five-minute session (before, only "Not quite — here's why." with nothing under it). The validator checks every topic has both, in all four languages.
+- Answer buttons in three columns: text centred vertically, so one- and two-line answers line up.
+- More line spacing in questions, especially fill-the-gap sentences.
+
 ## 1.2.1 · October 2026
 
 - Language dropdown and other selects: the open list has readable colours in the dark theme (Chrome on Windows drew light text on a white list).

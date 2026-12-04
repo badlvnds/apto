@@ -59,6 +59,7 @@ for (const s of X.SPEAK.t2) {
   if (!X.SPEAK.t3.some(d => d.link === s.id)) fail(`speaking ${s.id}: no task 3`);
 }
 for (const d of X.SPEAK.t3) if (!d.sample || d.sample.length !== d.lines.length) fail(`speaking ${d.id}: sample answers`);
+for (const g of X.GRAM) for (const f of ['rule', 'mnemo']) for (const l of ['es','en','ru','uk']) if (!g[f] || !String(g[f][l] || '').trim()) fail(`grammar ${g.id}: no ${f} (${l})`);
 for (const g of X.GRAM) [...g.diag, ...g.prac].forEach((it, k) => { if (!it.s.includes('___') || !(it.a >= 0 && it.a < it.o.length)) fail(`grammar ${g.id}:${k}`); });
 
 for (const T of X.VOC) T.w.forEach((w, k) => { if (w.length !== 4 || w.some(x => !x)) fail(`vocab ${T.id}:${k}`); });

@@ -47,6 +47,13 @@ function gapItem(container, it, topicId, done){
   });
 }
 
+// Feedback for a grammar gap: on a miss, the topic's rule and its rule of thumb (the right answer is already marked on the buttons).
+function gramFbHTML(ok, gid, always){
+  const T_ = t(), g = GRAM.find(x => x.id === gid);
+  return `<p class="feedback ${ok?'ok':'no'}">${esc(ok?T_.correct:T_.incorrect)}</p>` + ((ok && !always) || !g ? '' :
+    `<div class="tipbox"><span class="eyebrow">${esc(T_.mnemo)}</span><p>${esc(loc(g.mnemo))}</p><p class="note">${esc(loc(g.rule))}</p></div>`);
+}
+
 // ---------- grammar hub ----------
 function grammar(){
   const T_ = t();
@@ -72,7 +79,7 @@ function gramDiag(){
     const {it, g} = items[i];
     gapItem($('#g-card'), it, g, (ok, fb) => {
       res[g] = res[g] || [0,0]; res[g][1]++; if (ok) res[g][0]++;
-      fb.innerHTML = `<p class="feedback ${ok?'ok':'no'}">${esc(ok?T_.correct:T_.incorrect)} ${ok?'':'<span lang="es">'+esc(it.o[it.a])+'</span>'}</p><div class="row"><span class="chip" lang="es">${esc(loc(GRAM.find(x=>x.id===g).name))}</span><span class="sp"></span><button class="btn primary" id="g-next" type="button">${esc(T_.next)}</button></div>`;
+      fb.innerHTML = `${gramFbHTML(ok, g)}<div class="row"><span class="chip" lang="es">${esc(loc(GRAM.find(x=>x.id===g).name))}</span><span class="sp"></span><button class="btn primary" id="g-next" type="button">${esc(T_.next)}</button></div>`;
       const n = $('#g-next'); n.onclick = () => { i++; step(); }; n.focus();
     });
   }
@@ -102,7 +109,7 @@ function gramTopic(id){
     <p class="note" id="p-score" role="status"></p>
     <div class="row"><button class="btn" id="p-again" type="button">${esc(T_.again2)}</button><span class="sp"></span><button class="btn primary" id="p-hub" type="button">${esc(T_.backTopics)}</button></div></div>`;
   g.prac.forEach((it,k) => gapItem($('#p'+k), it, g.id, (r, fb) => { done++; if (r) ok++;
-    fb.innerHTML = `<p class="feedback ${r?'ok':'no'}">${esc(r?T_.correct:T_.incorrect)} ${r?'':'<span lang="es">'+esc(it.o[it.a])+'</span>'}</p>`;
+    fb.innerHTML = gramFbHTML(r, g.id);
     if (done === g.prac.length) $('#p-score').textContent = T_.practiceDone(ok, done); }));
   $('#p-again').onclick = () => go(() => gramTopic(id));
   $('#p-hub').onclick = () => go(grammar);
