@@ -215,8 +215,9 @@ function groupRun(n){
 let DM = null;
 const AUD_STEPS = () => [...AT(1).map(it=>({it})), ...AT(2).map(it=>({it})), {G:AG(3)}, {G:AG(4)}];
 function deleMock(){
+  const lv = S.set.dlvl || 'A2'; if (lv !== 'A2') return lvlHub(lv);
   syncV(); const T_ = t(), full = S.set.mockFull !== false;
-  view.innerHTML = `<div class="stack">${backRow(deleHub, 'DELE A2')}<span class="eyebrow">DELE A2</span><h1>${esc(T_.mockTitle)}</h1>
+  view.innerHTML = `<div class="stack">${backRow(deleHub, 'DELE A2')}${lvlChipsHTML()}<span class="eyebrow">DELE A2</span><h1>${esc(T_.mockTitle)}</h1>
     <p class="summary">${esc(full ? T_.mSumFull : T_.mSumShort)}</p>
     <p class="note">${esc(T_.mFormatNote)} <a href="${DELE_A2_URL}" target="_blank" rel="noopener">${esc(T_.deleNoteLink)}</a>.</p>
     <section class="panel"><div class="radios">${[['full',T_.mockFull,T_.mockFullSub],['short',T_.mockShort,T_.mockShortSub]].map(([v,l,h])=>`<label class="radio"><input type="radio" name="mkind" value="${v}" ${full===(v==='full')?'checked':''}> <span><b>${esc(l)}</b><br><span class="note">${esc(h)}</span></span></label>`).join('')}</div></section>
@@ -230,7 +231,7 @@ function deleMock(){
     <section class="panel">${varPickHTML(T_.verPick)}<p class="note">${esc(T_.verHint)}</p></section>
     <section class="panel"><h2>${esc(T_.voices)}</h2>${voiceBoxHTML()}</section>
     <div class="row"><button class="btn primary" id="m-start" type="button">${esc(T_.mockStart)} · ${esc(T_.variant)} ${CURV}</button></div></div>`;
-  wireBack(deleHub); wireVoiceBox(); wireVar(deleMock);
+  wireBack(deleHub); wireLvlChips(); wireVoiceBox(); wireVar(deleMock);
   view.querySelectorAll('input[name=mkind]').forEach(i => i.onchange = () => { S.set.mockFull = i.value === 'full'; save(); deleMock(); });
   $('#m-start').onclick = () => { DM = {ans:{}, v:CURV, part:'r', full: S.set.mockFull !== false, end: Date.now() + 60*60000}; go(() => mockRead(1)); };
 }

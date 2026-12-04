@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3 · December 2026
+
+- DELE mock exam: level switch A2 / B1 / B2. B2 version 1 is ready: all four papers in the official format (reading 4 tasks / 36 items, listening 5 tasks / 30 items, writing 2 tasks with a choice of chart or text, speaking 3 tasks with 20 minutes to prepare), timed per paper, two plays per recording, result in points out of 25 with an explained review, models and a self-check for writing and speaking. B1 and more B2 versions are on the way.
+- B1/B2 content ships as separate packs loaded only when the level is picked; the validator checks every version against the Instituto Cervantes task structure.
+- An unfinished B1/B2 mock shows on the home card and resumes after a reload.
+
 ## 1.2.2 · December 2026
 
 - Grammar: every miss now shows the topic's rule of thumb and rule, in topic practice, the diagnostic and the five-minute session (before, only "Not quite — here's why." with nothing under it). The validator checks every topic has both, in all four languages.

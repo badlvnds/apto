@@ -332,3 +332,12 @@ h1[tabindex="-1"]:focus{outline:none}
 
 /* Native dropdown lists (e.g. Chrome on Windows) take their colours from the options: keep them readable in both themes */
 select option{background:var(--surface);color:var(--ink)}
+
+/* DELE B1/B2 mock */
+.lvlpick{margin-bottom:-4px}
+.mlist{margin:0;padding-left:1.4em;display:grid;gap:14px}.mlist li{display:grid;gap:8px}
+.mlist select,.gapdoc select,.qcard select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);max-width:100%}
+.gapdoc p{line-height:2}.gapdoc select{font-size:14px;padding:3px 6px;vertical-align:baseline}.gapno{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.frags{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.opts.whoopts .opt{min-height:44px;padding:8px 6px}
+.bitem.rv{display:block}.bitem.rv p{margin:4px 0}

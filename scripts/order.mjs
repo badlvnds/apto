@@ -14,10 +14,16 @@ export const JS_CORE = [
   'tools.js',                                  // writing hints, report by email, share, keyboard, install hint
   'mock-ws.js',                                // full DELE mock: writing + speaking parts
   'continue.js',                               // continue card, five-minute sessions
+  'lvl.js',                                    // DELE B1 / B2 mock exams (content in level packs)
   'app.js'                                     // CCSE core, storage, settings, boot
 ];
 export const PACK_DELE = [
   'aud.js', 'aud-b.js', 'v2-aud.js', 'v3-aud.js', 'v4-aud.js',
   'read-a.js', 'read-b.js', 'v2-read.js', 'v2-read-b.js', 'v3-read.js', 'v4-read.js'
 ];
+// DELE B1 / B2 content, one pack per level, loaded only when that level is picked.
+export const PACK_LVL = {
+  B2: ['lvl/b2-1.js'],
+  B1: []
+};
 export const JS_ORDER = [...JS_CORE, ...PACK_DELE];

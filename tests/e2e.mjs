@@ -146,6 +146,21 @@ await step('visit counter: one anonymous count per section', async () => {
   if (sent.some(v => Object.keys(v).some(k => !['path','title'].includes(k)) || !/^\/[a-z-]+$/.test(v.path))) throw new Error('count payload: ' + JSON.stringify(sent));
   await page.click('#home-btn'); const l = await page.$('.confirm.leave [data-yes]'); if (l) await l.click();
 });
+await step('DELE B2 mock: level switch, all task types, resume after reload, writing + speaking, result with review', async () => {
+  await page.click('#home-btn'); const lv = await page.$('.confirm.leave [data-yes]'); if (lv) await lv.click();
+  await page.click('#go-dele'); await page.click('#d-mock'); await page.click('[data-lvl="B2"]'); await page.waitForSelector('#m-start');
+  await page.check('input[name=mkind][value=full]'); await page.click('#m-start');
+  const fill = async () => { for (const b of await page.$$('.opts[data-key]')) await (await b.$('.opt')).click(); for (const sel of await page.$$('select[data-key]')) await sel.selectOption('1'); };
+  for (let i = 0; i < 4; i++) { await page.waitForSelector('.stack.mock'); await fill(); if (i === 1) { await page.reload(); await page.waitForSelector('#cur-go'); if (!/B2/.test(await page.textContent('#resume .eyebrow'))) throw new Error('resume card level'); await page.click('#cur-go'); await page.waitForSelector('.stack.mock select[data-key]'); if (await page.$eval('select[data-key]', s => s.value) !== '1') throw new Error('answers lost on reload'); } await page.click('#m-next'); }
+  for (let i = 0; i < 5; i++) { await page.waitForSelector('.stack.mock [data-play]'); await fill(); await page.click('#m-next'); }
+  await page.waitForSelector('.lw-txt'); await page.click('[data-wo="1:1"]'); await page.waitForSelector('[data-wo="1:1"][aria-pressed="true"]');
+  await page.fill('.lw-txt[data-i="0"]', 'Estimados señores: escribo para quejarme del nuevo horario de la biblioteca.'); await page.click('#m-next');
+  await page.waitForSelector('.ph img'); await page.click('#m-next');
+  await page.waitForSelector('.stat'); const txt = await page.textContent('#view');
+  if (!/\/ 25/.test(txt) || !(await page.$('.bitem.rv .tipbox'))) throw new Error('B2 result without points or explained review');
+  if (await page.evaluate(() => !!S.cur)) throw new Error('exam still marked in progress');
+  await page.evaluate(() => { S.set.dlvl = 'A2'; save(); });
+});
 await step('no third-party requests', async () => {
   const ext = []; page.on('request', r => { const u = new URL(r.url()); if (!['localhost', ''].includes(u.hostname) && !u.protocol.startsWith('blob')) ext.push(r.url()); });
   await page.reload(); await page.click('#go-ccse'); await page.waitForTimeout(300);
