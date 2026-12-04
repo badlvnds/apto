@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 · December 2026
+
+- DELE B1 mock exam, version 2 (student jobs, pets in Spain, neighbourhoods, sleeping better, a letter to a hotel; starting to run, news, social networks, buying a car).
+
 ## 1.4 · December 2026
 
 - DELE B1 mock exam, version 1: reading 5 tasks / 30 items (nine ads for six people, an article, three texts, fragments, a gapped email), listening 5 tasks / 30 items (six messages, a monologue, six news items, six speakers and nine statements, a two-person conversation), writing 100-120 and 130-150 words, speaking in four tasks (presentation, conversation, photo, role-play).
