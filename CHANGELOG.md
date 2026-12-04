@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2 · December 2026
+
+- DELE B1 mock exam, versions 3 and 4 (weekend getaways, board games, learning to drive, saving energy, a letter to the editor; adult courses, living without plastic, first jobs, walking, an invitation email). All four B1 and all four B2 versions are now available.
+
 ## 1.4.1 · December 2026
 
 - DELE B1 mock exam, version 2 (student jobs, pets in Spain, neighbourhoods, sleeping better, a letter to a hotel; starting to run, news, social networks, buying a car).

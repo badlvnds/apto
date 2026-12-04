@@ -24,6 +24,6 @@ export const PACK_DELE = [
 // DELE B1 / B2 content, one pack per level, loaded only when that level is picked.
 export const PACK_LVL = {
   B2: ['lvl/b2-1.js', 'lvl/b2-2.js', 'lvl/b2-3.js', 'lvl/b2-4.js'],
-  B1: ['lvl/b1-1.js', 'lvl/b1-2.js']
+  B1: ['lvl/b1-1.js', 'lvl/b1-2.js', 'lvl/b1-3.js', 'lvl/b1-4.js']
 };
 export const JS_ORDER = [...JS_CORE, ...PACK_DELE];
