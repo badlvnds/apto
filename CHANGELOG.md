@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3 · December 2026
+
+- DELE B2 mock exam, version 4 (the four-day week, flat-sharing after thirty, music and the brain, Rosalía de Castro; holidays with friends, urban beekeeping, living abroad, flamenco). All four B2 versions are now available.
+
 ## 1.3.2 · December 2026
 
 - DELE B2 mock exam, version 3 (mass tourism, house swapping, paper or screen, Severo Ochoa; adopting a dog, running, first jobs, the Mediterranean diet).
