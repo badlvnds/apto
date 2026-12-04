@@ -69,9 +69,17 @@ function lvlTimer(onUp){
   const tick = () => { const left = LM.end - Date.now(); setTimer(left); warnCheck(LM.end, LM); if (left <= 0){ stopTimer(); onUp(); } };
   tick(); timer = setInterval(tick, 1000);
 }
-function optBtns(key, opts, cls){
-  const ch = LM.ans[key];
-  return `<div class="opts ${cls||''}" data-key="${key}">${opts.map((o, k) => `<button type="button" class="opt${ch===k?' sel':''}" data-k="${k}" aria-pressed="${ch===k}"><span class="l">${LET[k]}</span><span class="ot" lang="es">${esc(o)}</span></button>`).join('')}</div>`;
+// Options of multiple-choice items are shown in a fixed, shuffled order per item (same for everyone),
+// so the right answer is not always in the same place. Data keeps the original order and index.
+function permOf(key, n){
+  let h = 2166136261; for (const c of `${LM.l}${LM.v}${key}`) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const idx = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 13), 1103515245) + 12345 >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+function optBtns(key, opts, cls, keep){
+  const ch = LM.ans[key], order = keep ? [...opts.keys()] : permOf(key, opts.length);
+  return `<div class="opts ${cls||''}" data-key="${key}">${order.map((k, pos) => `<button type="button" class="opt${ch===k?' sel':''}" data-k="${k}" aria-pressed="${ch===k}"><span class="l">${LET[pos]}</span><span class="ot" lang="es">${esc(opts[k])}</span></button>`).join('')}</div>`;
 }
 function wireOpts(){
   view.querySelectorAll('.opts[data-key]').forEach(box => box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
@@ -80,9 +88,9 @@ function wireOpts(){
   }));
   view.querySelectorAll('select[data-key]').forEach(s => s.onchange = () => { if (s.value === '') delete LM.ans[s.dataset.key]; else LM.ans[s.dataset.key] = +s.value; save(); });
 }
-function selHTML(key, labels, aria){
-  const ch = LM.ans[key];
-  return `<select data-key="${key}" aria-label="${esc(aria)}" lang="es"><option value="">—</option>${labels.map((x, k) => `<option value="${k}" ${ch===k?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+function selHTML(key, labels, aria, shuffle){
+  const ch = LM.ans[key], order = shuffle ? permOf(key, labels.length) : [...labels.keys()];
+  return `<select data-key="${key}" aria-label="${esc(aria)}" lang="es"><option value="">—</option>${order.map(k => `<option value="${k}" ${ch===k?'selected':''}>${esc(labels[k])}</option>`).join('')}</select>`;
 }
 // A gapped text: [n] marks become inline selects.
 function gapText(text, mk){ return paras(esc(text).replace(/\[(\d+)\]/g, (_, n) => mk(+n - 1))); }
@@ -115,7 +123,7 @@ function rTaskHTML(T, ti){
     <section class="panel"><ol class="mlist">${T.qs.map((q, k) => `<li><span lang="es">${esc(q.q)}</span>${selHTML(k0+k, T.texts.map((x, j) => LET[j] + (x.t ? ' · ' + x.t : '')), q.q)}</li>`).join('')}</ol></section>`;
   if (T.type === 'frag') return `${head}<article class="panel doc gapdoc" lang="es">${T.title?`<h3>${esc(T.title)}</h3>`:''}${gapText(T.text, n => `<b class="gapno">(${n+1})</b> ${selHTML(k0+n, T.frags.map((_, j) => LET[j]), T_.lvGap(n+1))}`)}</article>
     <section class="panel"><h3>${esc(T_.lvFrags)}</h3><ol class="frags" lang="es">${T.frags.map((f, j) => `<li><b>${LET[j]}.</b> ${esc(f)}</li>`).join('')}</ol></section>`;
-  if (T.type === 'cloze') return `${head}<article class="panel doc gapdoc" lang="es">${T.title?`<h3>${esc(T.title)}</h3>`:''}${gapText(T.text, n => `<b class="gapno">(${n+1})</b> ${selHTML(k0+n, T.opts[n], T_.lvGap(n+1))}`)}</article>`;
+  if (T.type === 'cloze') return `${head}<article class="panel doc gapdoc" lang="es">${T.title?`<h3>${esc(T.title)}</h3>`:''}${gapText(T.text, n => `<b class="gapno">(${n+1})</b> ${selHTML(k0+n, T.opts[n], T_.lvGap(n+1), true)}`)}</article>`;
   return '';
 }
 function lvlRead(i){
@@ -138,7 +146,7 @@ function aTaskHTML(T, ti){
   if (T.type === 'along') return `${head}<section class="panel">${T.intro?`<p lang="es">${esc(T.intro)}</p>`:''}${playHTML(k0+'x', T.lines)}</section>
     ${T.qs.map((q, k) => `<section class="panel qcard"><span class="eyebrow">${esc(T_.qOf(k+1, T.qs.length))}</span><p class="qtext sm" lang="es">${esc(q.q)}</p>${optBtns(k0+k, q.o)}</section>`).join('')}`;
   if (T.type === 'awho') return `${head}<section class="panel">${T.intro?`<p lang="es">${esc(T.intro)}</p>`:''}${playHTML(k0+'x', T.lines)}</section>
-    <section class="panel"><ol class="mlist">${T.qs.map((q, k) => `<li><span lang="es">${esc(q.q)}</span>${optBtns(k0+k, [T.names[0], T.names[1], T_.lvNone], 'row3 whoopts')}</li>`).join('')}</ol></section>`;
+    <section class="panel"><ol class="mlist">${T.qs.map((q, k) => `<li><span lang="es">${esc(q.q)}</span>${optBtns(k0+k, [T.names[0], T.names[1], T_.lvNone], 'row3 whoopts', true)}</li>`).join('')}</ol></section>`;
   if (T.type === 'amatch') return `${head}<section class="panel"><h3>${esc(T_.lvStmts)}</h3><ol class="frags" lang="es">${T.stmts.map((s, j) => `<li><b>${LET[j]}.</b> ${esc(s)}</li>`).join('')}</ol></section>
     ${T.items.map((it, k) => `<section class="panel qcard"><span class="eyebrow">${esc(T_.lvPerson(k+1))}</span>${playHTML(`${k0}${k}`, it.lines)}<label class="vrow"><span>${esc(T_.lvStmtFor(k+1))}</span>${selHTML(k0+k, T.stmts.map((_, j) => LET[j]), T_.lvStmtFor(k+1))}</label></section>`).join('')}`;
   return '';
@@ -241,12 +249,12 @@ function lvlFinish(){
 }
 function ansTxt(T, k, j){
   if (j === undefined) return null;
-  if (T.type === 'mc') return `${LET[j]}. ${T.qs[k].o[j]}`;
+  if (T.type === 'mc') return T.qs[k].o[j];
   if (T.type === 'match') return LET[j] + (T.texts[j].t ? ' · ' + T.texts[j].t : '');
   if (T.type === 'frag') return `${LET[j]}. ${T.frags[j]}`;
   if (T.type === 'cloze') return T.opts[k][j];
-  if (T.type === 'amc') return `${LET[j]}. ${T.items[k].o[j]}`;
-  if (T.type === 'along') return `${LET[j]}. ${T.qs[k].o[j]}`;
+  if (T.type === 'amc') return T.items[k].o[j];
+  if (T.type === 'along') return T.qs[k].o[j];
   if (T.type === 'awho') return [T.names[0], T.names[1], t().lvNone][j];
   if (T.type === 'amatch') return `${LET[j]}. ${T.stmts[j]}`;
   return String(j);

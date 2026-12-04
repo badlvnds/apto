@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 · December 2026
+
+- DELE B2 mock exam, version 3 (mass tourism, house swapping, paper or screen, Severo Ochoa; adopting a dog, running, first jobs, the Mediterranean diet).
+- B1/B2 multiple-choice and gap options are shown in a fixed shuffled order per item, so the right answer is not always in the same place.
+
 ## 1.3.1 · December 2026
 
 - DELE B2 mock exam, version 2 (digital fatigue, career changes after forty, the Camino de Santiago, Gloria Fuertes; a kitchen renovation, cohousing, volunteering, the history of chocolate).
