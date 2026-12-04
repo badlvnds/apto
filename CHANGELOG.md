@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 · December 2026
+
+- DELE B2 mock exam, version 2 (digital fatigue, career changes after forty, the Camino de Santiago, Gloria Fuertes; a kitchen renovation, cohousing, volunteering, the history of chocolate).
+
 ## 1.3 · December 2026
 
 - DELE mock exam: level switch A2 / B1 / B2. B2 version 1 is ready: all four papers in the official format (reading 4 tasks / 36 items, listening 5 tasks / 30 items, writing 2 tasks with a choice of chart or text, speaking 3 tasks with 20 minutes to prepare), timed per paper, two plays per recording, result in points out of 25 with an explained review, models and a self-check for writing and speaking. B1 and more B2 versions are on the way.
