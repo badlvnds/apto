@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4 · December 2026
+
+- DELE B1 mock exam, version 1: reading 5 tasks / 30 items (nine ads for six people, an article, three texts, fragments, a gapped email), listening 5 tasks / 30 items (six messages, a monologue, six news items, six speakers and nine statements, a two-person conversation), writing 100-120 and 130-150 words, speaking in four tasks (presentation, conversation, photo, role-play).
+
 ## 1.3.3 · December 2026
 
 - DELE B2 mock exam, version 4 (the four-day week, flat-sharing after thirty, music and the brain, Rosalía de Castro; holidays with friends, urban beekeeping, living abroad, flamenco). All four B2 versions are now available.

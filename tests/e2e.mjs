@@ -159,7 +159,13 @@ await step('DELE B2 mock: level switch, all task types, resume after reload, wri
   await page.waitForSelector('.stat'); const txt = await page.textContent('#view');
   if (!/\/ 25/.test(txt) || !(await page.$('.bitem.rv .tipbox'))) throw new Error('B2 result without points or explained review');
   if (await page.evaluate(() => !!S.cur)) throw new Error('exam still marked in progress');
-  await page.evaluate(() => { S.set.dlvl = 'A2'; save(); });
+  // B1: the same engine with its own task types (9 ads, 6 news, four speaking tasks)
+  await page.click('#home-btn'); await page.click('#go-dele'); await page.click('#d-mock'); await page.click('[data-lvl="B1"]'); await page.waitForSelector('#m-start');
+  if ((await page.$$('details.script li')).length < 10) throw new Error('B1 breakdown');
+  await page.check('input[name=mkind][value=short]'); await page.click('#m-start');
+  for (let i = 0; i < 10; i++) { await page.waitForSelector('.stack.mock'); await fill(); await page.click('#m-next'); }
+  await page.waitForSelector('.stat');
+  await page.evaluate(() => { S.set.dlvl = 'A2'; S.set.mockFull = true; save(); });
 });
 await step('no third-party requests', async () => {
   const ext = []; page.on('request', r => { const u = new URL(r.url()); if (!['localhost', ''].includes(u.hostname) && !u.protocol.startsWith('blob')) ext.push(r.url()); });
