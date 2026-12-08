@@ -15,7 +15,7 @@ Not affiliated with the Instituto Cervantes.
 
 ## What’s inside
 
-- **CCSE** — all 300 questions of the 2026 manual with the official answer key, translations (en/ru/uk),
+- **CCSE** — all 300 questions of the 2027 manual with the official answer key, translations (en/ru/uk),
   a short “why” explanation for every question, study by tarea, mistakes review, spaced repetition (1/3/7/16/35 days),
   25-question / 45-minute mock exam, progress report.
 - **DELE A2** — four full reading + listening variants in the exam format (4 + 4 tasks, 25 + 25 items),
@@ -62,7 +62,7 @@ Edit `public/icons/icon.svg`, then `npm run icons` regenerates the PNG icons, `f
 
 ## Updating for a new year
 
-1. Replace `src/data/ccse2026.json` with the new manual’s questions (same shape) and update translations/explanations.
+1. Replace `src/data/ccse2027.json` with the new manual’s questions (same shape) and update translations/explanations.
 2. Update dates and fees in `src/js/extras.js` (`GUIDE`).
 3. `npm test`, then push to `main`.
 
@@ -78,5 +78,5 @@ Speaking task 2 photos are from [Unsplash](https://unsplash.com/?utm_source=apto
 - `fiesta.webp` — photo by [Josh Frenette](https://unsplash.com/@joshfrenette?utm_source=apto&utm_medium=referral) on Unsplash
 
 
-Code: MIT. Fonts (Bricolage Grotesque, Source Sans 3, IBM Plex Mono): SIL OFL 1.1, see `public/fonts/LICENSES.txt`. CCSE questions © Instituto Cervantes (Manual CCSE 2026), used for non-commercial practice with attribution.
+Code: MIT. Fonts (Bricolage Grotesque, Source Sans 3, IBM Plex Mono): SIL OFL 1.1, see `public/fonts/LICENSES.txt`. CCSE questions © Instituto Cervantes (Manual CCSE 2027), used for non-commercial practice with attribution.
 All DELE texts, recordings scripts, explanations and translations are original to this project.

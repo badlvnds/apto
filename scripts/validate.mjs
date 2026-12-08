@@ -8,7 +8,7 @@ const errors = [];
 const fail = m => errors.push(m);
 
 // CCSE: 300 questions, answer key, translations, explanations
-const Q = JSON.parse(read('data/ccse2026.json')), TR = JSON.parse(read('data/tr_all.json')), EX = JSON.parse(read('data/ex_all.json'));
+const Q = JSON.parse(read('data/ccse2027.json')), TR = JSON.parse(read('data/tr_all.json')), EX = JSON.parse(read('data/ex_all.json'));
 const LIMITS = {1:120, 2:36, 3:24, 4:36, 5:84};
 if (Q.length !== 300) fail(`CCSE: expected 300 questions, got ${Q.length}`);
 for (const [t, n] of Object.entries(LIMITS)) if (Q.filter(q => q.tarea === +t).length !== n) fail(`CCSE tarea ${t}: expected ${n}`);

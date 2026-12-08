@@ -11,7 +11,7 @@ const X = ctx.__x;
 [...X.READ_A, ...X.READ_B].forEach(R => R.v = R.v || 1); X.AUD.forEach(a => a.v = a.v || 1); X.AUDG.forEach(g => g.v = g.v || 1);
 const READ = [...X.READ_A, ...X.READ_B, ...X.READ_V2, ...X.READ_V3, ...X.READ_V4];
 const AUD = [...X.AUD, ...X.AUD_V2, ...X.AUD_V3, ...X.AUD_V4], AUDG = [...X.AUDG, ...X.AUDG_V2, ...X.AUDG_V3, ...X.AUDG_V4];
-const Q = JSON.parse(read('data/ccse2026.json')), EX = JSON.parse(read('data/ex_all.json'));
+const Q = JSON.parse(read('data/ccse2027.json')), EX = JSON.parse(read('data/ex_all.json'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const L = 'abcdefghij', who = s => ({f:'Mujer', m:'Hombre', n:'Locutor'}[s] || s);
 const opts = (o, a) => `<ol type="a" class="opts">${o.map((x,j)=>`<li class="${j===a?'ok':''}">${esc(x)}${j===a?' <b>✓</b>':''}</li>`).join('')}</ol>`;

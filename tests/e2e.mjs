@@ -303,6 +303,16 @@ await step('hub buttons share one width', async () => {
   await page.setViewportSize({ width: 390, height: 844 });
 });
 await step('no horizontal scroll', async () => { const w = await page.evaluate(() => document.documentElement.scrollWidth); if (w > 390) throw new Error('scrollWidth ' + w); });
+await step('CCSE 2027: progress on replaced questions is reset once, the rest is kept', async () => {
+  const c3 = await browser.newContext(); const p3 = await c3.newPage(); await p3.goto('http://localhost:4174/'); await p3.waitForSelector('#go-ccse');
+  await p3.evaluate(() => { delete S.bank; S.q = {'1001':{seen:3,ok:3,streak:3,last:1,wrong:false}, '1062':{seen:2,ok:0,streak:0,last:1,wrong:true}}; save(); });
+  await p3.reload(); await p3.waitForSelector('#go-ccse');
+  const r = await p3.evaluate(() => ({a: !!S.q['1001'], b: !!S.q['1062'], bank: S.bank, q: byId['3009'].q}));
+  if (!r.a || r.b || r.bank !== 2027 || !/Andalucía/.test(r.q)) throw new Error(JSON.stringify(r));
+  await p3.evaluate(() => { S.q['1062'] = {seen:1,ok:1,streak:1,last:1,wrong:false}; save(); }); await p3.reload(); await p3.waitForSelector('#go-ccse');
+  if (!await p3.evaluate(() => !!S.q['1062'])) throw new Error('reset ran twice');
+  await c3.close();
+});
 await step('works offline after first visit', async () => {
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload(); await ctx.setOffline(true); await page.reload(); await page.waitForSelector('#go-ccse'); await ctx.setOffline(false);

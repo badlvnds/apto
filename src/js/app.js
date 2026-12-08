@@ -12,6 +12,9 @@ function fresh(){ return {q:{}, exams:[], aud:{}, audRuns:[], gram:{}, read:{}, 
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw){ const o = JSON.parse(raw); S = Object.assign(fresh(), o); S.set = Object.assign(fresh().set, o.set||{}); } } catch(e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+// CCSE 2027 manual: these questions were replaced, so progress on the old ones no longer applies
+const BANK = 2027, REPLACED_2027 = ['1038','1049','1062','1094','1114','2025','3009','3023','4017','5009','5054'];
+if ((S.bank || 2026) < BANK){ if (Object.keys(S.q).length){ REPLACED_2027.forEach(id => delete S.q[id]); } S.bank = BANK; save(); }
 function st(id){ return S.q[id] || (S.q[id] = {seen:0, ok:0, streak:0, last:0, wrong:false}); }
 function record(id, correct){
   const s = st(id); if (s.seen) srs(id); s.seen++; s.last = Date.now(); bumpDay('c'); srsUpdate(s, correct);

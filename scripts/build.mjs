@@ -19,7 +19,7 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(join(root, 'public'), dist, { recursive: true });
 
-const data = ['ccse2026', 'tr_all', 'ex_all'].map(n => readFileSync(src(`data/${n}.json`), 'utf8').trim());
+const data = ['ccse2027', 'tr_all', 'ex_all'].map(n => readFileSync(src(`data/${n}.json`), 'utf8').trim());
 const jsOf = list => list.map(f => `// ---- ${f} ----\n` + readFileSync(src(`js/${f}`), 'utf8')).join('\n');
 // data packs first: their hashed names are written into the core bundle
 const ccsePack = `// Apto CCSE pack: translations + explanations. Generated, do not edit.\nTR = ${data[1]};\nEX = ${data[2]};\n`;

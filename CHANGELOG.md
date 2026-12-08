@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5 · December 2026
+
+- CCSE: questions and answer key updated to the official 2027 manual (Instituto Cervantes, published November 2026). 11 questions are new: 1038 (who regulates Spanish), 1049 (Spain's size in the EU), 1062 (population), 1094 (where the President is voted), 1114 (who reviews State income and spending), 2025 (collective agreements), 3009 (capital of Andalusia), 3023 (Monfragüe's community), 4017 (the jota), 5009 (reduced hours for a child under 12), 5054 (where to send letters). 22 more have small wording changes. No answer letters changed.
+- Progress on the 11 replaced questions is reset once, so they show up as new; everything else is kept.
+- About page: B1 and B2 mock exams listed.
+
 ## 1.4.2 · December 2026
 
 - DELE B1 mock exam, versions 3 and 4 (weekend getaways, board games, learning to drive, saving energy, a letter to the editor; adult courses, living without plastic, first jobs, walking, an invitation email). All four B1 and all four B2 versions are now available.
