@@ -313,6 +313,13 @@ await step('CCSE 2027: progress on replaced questions is reset once, the rest is
   if (!await p3.evaluate(() => !!S.q['1062'])) throw new Error('reset ran twice');
   await c3.close();
 });
+await step('exam guide shows the next 2027 session for CCSE and DELE', async () => {
+  const c4 = await browser.newContext(); const p4 = await c4.newPage(); await p4.goto('http://localhost:4174/'); await p4.waitForSelector('#go-ccse');
+  await p4.evaluate(() => { S.set.lang = 'es'; guide(); });
+  const li = await p4.$$eval('.focus li b', xs => xs.map(x => x.textContent));
+  if (li.length !== 2 || !li.every(x => /2027/.test(x))) throw new Error(JSON.stringify(li));
+  await c4.close();
+});
 await step('works offline after first visit', async () => {
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload(); await ctx.setOffline(true); await page.reload(); await page.waitForSelector('#go-ccse'); await ctx.setOffline(false);

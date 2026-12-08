@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 · December 2026
+
+- Exam guide updated for 2027: CCSE fee and the 10 sessions, DELE A2 sessions (the 2027 DELE fee isn't published yet), and a line with the next session and its registration deadline, taken from the official 2027 calendars and updated automatically as dates pass.
+
 ## 1.5 · December 2026
 
 - CCSE: questions and answer key updated to the official 2027 manual (Instituto Cervantes, published November 2026). 11 questions are new: 1038 (who regulates Spanish), 1049 (Spain's size in the EU), 1062 (population), 1094 (where the President is voted), 1114 (who reviews State income and spending), 2025 (collective agreements), 3009 (capital of Andalusia), 3023 (Monfragüe's community), 4017 (the jota), 5009 (reduced hours for a child under 12), 5054 (where to send letters). 22 more have small wording changes. No answer letters changed.
